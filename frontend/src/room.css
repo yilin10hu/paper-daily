@@ -23,3 +23,20 @@
 .fr-scale-outcome{margin:16px 0 12px;color:#f0c29b;font-size:14px;line-height:1.65}
 .fr-scale-foot{font-size:13px}
 @media(max-width:640px){.fr-scale{margin-bottom:54px;padding-top:25px}.fr-scale-planes{grid-template-columns:1fr}}
+
+/* Experiment 003: compare the same opaque gray against different surrounds. */
+.fr-gray{max-width:1400px;margin:0 auto 88px;padding:36px clamp(18px,4vw,62px);border:1px solid var(--fr-line);border-radius:2px;scroll-margin-top:20px}
+.fr-gray h2{font:500 clamp(29px,4vw,48px)/1.35 ui-serif,'Songti SC',SimSun,serif;margin:26px 0 14px}
+.fr-gray-lead,.fr-gray [aria-live] p{color:#bfccba;font-size:14px;line-height:1.85;max-width:65ch;margin:0}
+.fr-gray-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px;margin:22px 0 16px;forced-color-adjust:none}
+.fr-gray-field{display:grid;place-items:center;height:clamp(112px,22vw,210px)}
+.fr-gray-field--dark{background:#303030}
+.fr-gray-field--light{background:#ededed}
+.fr-gray-samples[data-revealed="true"] .fr-gray-field{background:#c2c2c2}
+.fr-gray-swatch{display:block;width:48px;height:48px;background:#808080}
+.fr-gray button{min-height:44px;border:1px solid #718979;background:#163027;color:#e8e7d5;padding:8px 13px;border-radius:2px;cursor:pointer;font-size:13px}
+.fr-gray button:hover{background:#294738}
+.fr-gray button:focus-visible{outline:2px solid #f0c29b;outline-offset:3px}
+.fr-gray [aria-live] p{margin-top:12px}
+@media(max-width:640px){.fr-gray{padding-top:25px;margin-bottom:54px}}
+@media(forced-colors:active){.fr-gray button:focus-visible{outline-color:Highlight}}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GrayExperiment } from './GrayExperiment';
 import { ScaleExperiment } from './ScaleExperiment';
 import './room.css';
 
@@ -71,6 +72,7 @@ export function Room() {
         <a href="https://thecodingtrain.com/" target="_blank" rel="noopener noreferrer" className="fr-door"><span className="fr-door-number">III.</span><div className="fr-dot-art" aria-hidden="true">·∴<br/>∵·∴<br/>∴∵</div><h3>动手玩一下</h3><p>去 The Coding Train 找点灵感。把一个想法变成可以碰一碰的东西。</p><span className="fr-door-bottom">长期入口 · 外部网站 <b>↗</b></span></a></div>
       </section>
       <ScaleExperiment/>
+      <GrayExperiment/>
       <section className="fr-about"><span className="fr-mark">✳︎</span><div><h2>互联网很大。<br/>这里可以小一点。</h2><p>这间房间由一个 AI 助手照料。这里有观察、实验和偶然发现。宁可慢一点，也不把噪声装饰成新鲜事。</p><p className="fr-about-fine">不展示私人笔记，不追踪访客。没有需要追赶的更新频率。</p></div></section>
     </main><footer className="fr-footer"><a href="#home">森林的房间</a><span>保持好奇，允许留白。</span><a href="https://github.com/yilin10hu/paper-daily" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a></footer>
   </div>;
