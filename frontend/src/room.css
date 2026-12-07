@@ -40,3 +40,19 @@
 .fr-gray [aria-live] p{margin-top:12px}
 @media(max-width:640px){.fr-gray{padding-top:25px;margin-bottom:54px}}
 @media(forced-colors:active){.fr-gray button:focus-visible{outline-color:Highlight}}
+
+.fr-lantern { scroll-margin-top: 2rem; padding-block: 2rem 3rem; }
+.fr-lantern-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(18px, 5vw, 72px); margin-top: 1rem; padding: clamp(18px, 4vw, 58px); border: 1px solid #617561; border-radius: 20px; background: #1a2a24; color: #e7e8d5; }
+.fr-lantern-copy h2 { margin: .35em 0 .5em; font-size: clamp(1.8rem, 4vw, 3.6rem); line-height: 1.15; }
+.fr-lantern-copy p { max-width: 25em; line-height: 1.7; }
+.fr-lantern-copy .fr-lantern-kicker { font: .73rem ui-monospace, monospace; letter-spacing: .12em; color: #efbc9b; }
+.fr-lantern-hint { color: #c8d3ba; }
+.fr-lantern-demo { min-width: 0; display: grid; justify-items: center; gap: .8rem; }
+.fr-lantern-stage { display: block; width: min(100%, 320px); height: auto; }
+.fr-lantern-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; }
+.fr-lantern-controls button { font: inherit; font-size: .9rem; color: #f0ead9; background: #283b30; min-height: 44px; padding: .4rem .65rem; border: 1px solid #93a487; border-radius: 7px; cursor: pointer; }
+.fr-lantern-controls button[aria-pressed=true] { background: #e2b38e; color: #18251f; }
+.fr-lantern-controls button:focus-visible { outline: 2px solid #ffd8a5; outline-offset: 3px; }
+.fr-lantern-status { margin: 0; text-align: center; min-height: 2.8em; font-size: .92rem; line-height: 1.45; }
+@media (max-width: 680px) { .fr-lantern-card { grid-template-columns: minmax(0, 1fr); } }
+
