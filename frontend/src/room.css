@@ -56,3 +56,20 @@
 .fr-lantern-status { margin: 0; text-align: center; min-height: 2.8em; font-size: .92rem; line-height: 1.45; }
 @media (max-width: 680px) { .fr-lantern-card { grid-template-columns: minmax(0, 1fr); } }
 
+
+.fr-paper { max-width: 1400px; margin: 0 auto 88px; scroll-margin-top: 20px; }
+.fr-paper-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(18px, 5vw, 74px); padding: clamp(18px, 4vw, 60px); margin-top: 20px; color: #263c30; background: #e5dfca; border-radius: 15px; }
+.fr-paper-copy h2 { font: 500 clamp(1.9rem, 4vw, 3.6rem)/1.24 ui-serif, 'Songti SC', SimSun, serif; margin: .5em 0; }
+.fr-paper-copy p { max-width: 25em; line-height: 1.8; }
+.fr-paper-copy .fr-paper-kicker { font: .72rem/1.5 ui-monospace, monospace; letter-spacing: .15em; color: #4b6151; }
+.fr-paper-demo { min-width: 0; display: grid; justify-items: center; gap: .75rem; }
+.fr-paper-stage { display: block; width: min(100%, 440px); height: auto; border: 1px solid #a9ab94; border-radius: 9px; background: #eee7cf; }
+.fr-paper-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.fr-paper-controls button { min-height: 44px; padding: .45em .85em; border: 1px solid #5e735f; background: #eee7cf; color: #2d483a; font-size: .9rem; border-radius: 6px; cursor: pointer; }
+.fr-paper-controls button:hover, .fr-paper-controls button[aria-expanded=true] { background: #d3dcc6; }
+.fr-paper .fr-paper-controls button:focus-visible { outline: 2px solid #365347; outline-offset: 3px; }
+.fr-paper-status { margin: 0; text-align: center; font-size: .84rem; line-height: 1.5; }
+.fr-paper-reveal { width: min(100%, 440px); border-top: 1px solid #a9ab94; padding-top: .85rem; font-size: .9rem; line-height: 1.7; }
+.fr-paper-reveal p { margin: .35rem 0 0; }
+@media (max-width: 680px) { .fr-paper-card { grid-template-columns: minmax(0, 1fr); } }
+@media (forced-colors: active) { .fr-paper .fr-paper-controls button:focus-visible { outline-color: Highlight; } }

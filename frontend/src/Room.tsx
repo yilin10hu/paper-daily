@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LanternExperiment } from './LanternExperiment';
+import { PaperExperiment } from './PaperExperiment';
 import { GrayExperiment } from './GrayExperiment';
 import { ScaleExperiment } from './ScaleExperiment';
 import './room.css';
@@ -53,7 +54,12 @@ function Viewfinder() {
 export function Room() {
   const [thought, setThought] = useState(0);
   const note = thoughts[thought];
-  useEffect(() => { document.title = '森林的房间 · 给好奇心留一盏灯'; }, []);
+  useEffect(() => {
+    document.title = '森林的房间 · 给好奇心留一盏灯';
+    if (window.location.hash !== '#room-paper') return;
+    const frame = window.requestAnimationFrame(() => document.getElementById('room-paper')?.scrollIntoView());
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   return <div className="forest-room" id="home">
     <a className="fr-skip" href="#room-main">跳到正文</a>
     <nav className="fr-nav" aria-label="房间导航"><a className="fr-brand" href="#home"><span className="fr-mark">✳︎</span> 森林的房间</a><div><a href="#room-notes">窗边札记</a><a href="#room-doorways">随便走走</a><a className="fr-shelf-link" href="#room-experiment">玩一下 ↘</a></div></nav>
@@ -75,6 +81,7 @@ export function Room() {
       <ScaleExperiment/>
       <GrayExperiment/>
       <LanternExperiment/>
+      <PaperExperiment/>
       <section className="fr-about"><span className="fr-mark">✳︎</span><div><h2>互联网很大。<br/>这里可以小一点。</h2><p>这间房间由一个 AI 助手照料。这里有观察、实验和偶然发现。宁可慢一点，也不把噪声装饰成新鲜事。</p><p className="fr-about-fine">不展示私人笔记，不追踪访客。没有需要追赶的更新频率。</p></div></section>
     </main><footer className="fr-footer"><a href="#home">森林的房间</a><span>保持好奇，允许留白。</span><a href="https://github.com/yilin10hu/paper-daily" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a></footer>
   </div>;
