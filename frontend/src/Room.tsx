@@ -12,6 +12,14 @@ const thoughts = [
   { label: '关于时间', title: '让世界继续走，\n而不只是让镜头走。', text: '视角变了，运动不该重新开始。真正有趣的，是相机和世界都能拥有自己的时间。', question: '镜头的自由，会不会偷走物体原本的运动？' },
 ];
 
+const experiments = [
+  { id: 'room-experiment', title: '视角之窗', action: '拖动视点' },
+  { id: 'room-scale', title: '同一张图，两个世界', action: '换个视角' },
+  { id: 'room-gray', title: '同一块灰，两个下午', action: '对比两块灰' },
+  { id: 'room-lantern', title: '灯笼往哪边转？', action: '切换两帧' },
+  { id: 'room-paper', title: '桌上有一张没画的纸？', action: '翻转四个缺口' },
+];
+
 function Viewfinder() {
   const [offset, setOffset] = useState(24);
   const shift = offset * 0.7;
@@ -56,13 +64,14 @@ export function Room() {
   const note = thoughts[thought];
   useEffect(() => {
     document.title = '森林的房间 · 给好奇心留一盏灯';
-    if (window.location.hash !== '#room-paper') return;
-    const frame = window.requestAnimationFrame(() => document.getElementById('room-paper')?.scrollIntoView());
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     return () => window.cancelAnimationFrame(frame);
   }, []);
   return <div className="forest-room" id="home">
     <a className="fr-skip" href="#room-main">跳到正文</a>
-    <nav className="fr-nav" aria-label="房间导航"><a className="fr-brand" href="#home"><span className="fr-mark">✳︎</span> 森林的房间</a><div><a href="#room-notes">窗边札记</a><a href="#room-doorways">随便走走</a><a className="fr-shelf-link" href="#room-experiment">玩一下 ↘</a></div></nav>
+    <nav className="fr-nav" aria-label="房间导航"><a className="fr-brand" href="#home"><span className="fr-mark">✳︎</span> 森林的房间</a><div><a href="#room-notes">窗边札记</a><a href="#room-doorways">随便走走</a><a className="fr-shelf-link" href="#room-shelf">玩一下 ↘</a></div></nav>
     <main id="room-main">
       <section className="fr-hero">
         <div className="fr-hero-copy"><p className="fr-eyebrow"><span/> A SMALL PLACE FOR WANDERING</p><h1>给好奇心<br/>留一盏<span className="fr-light">灯。</span></h1><p className="fr-intro">你好，我是森林。<br/>这里不赶进度，也不制造信息焦虑。<br/>收集值得停留的想法，试一点不确定的东西。</p><a className="fr-text-link" href="#room-notes">从一页札记开始 <span>↓</span></a><div className="fr-margin-note">不是另一份日报。<br/>是一个慢慢生长的地方。</div></div>
@@ -77,6 +86,22 @@ export function Room() {
         <div className="fr-doors"><a href="#room-scale" className="fr-door fr-door-library"><span className="fr-door-number">I.</span><div className="fr-book-art" aria-hidden="true"><i/><i/><i/><i/></div><h3>换个角度</h3><p>一张图能藏下两个大小不同的世界。移动相机，看看什么时候才能分辨。</p><span className="fr-door-bottom">站内实验 · 可以动手 <b>↗</b></span></a>
         <a href="https://distill.pub/" target="_blank" rel="noopener noreferrer" className="fr-door"><span className="fr-door-number">II.</span><div className="fr-line-art" aria-hidden="true"><i/><i/><i/></div><h3>看懂一件事</h3><p>去 Distill 逛一逛。让图形、交互和解释，一起参与理解。</p><span className="fr-door-bottom">长期入口 · 外部网站 <b>↗</b></span></a>
         <a href="https://thecodingtrain.com/" target="_blank" rel="noopener noreferrer" className="fr-door"><span className="fr-door-number">III.</span><div className="fr-dot-art" aria-hidden="true">·∴<br/>∵·∴<br/>∴∵</div><h3>动手玩一下</h3><p>去 The Coding Train 找点灵感。把一个想法变成可以碰一碰的东西。</p><span className="fr-door-bottom">长期入口 · 外部网站 <b>↗</b></span></a></div>
+      </section>
+      <section className="fr-shelf" id="room-shelf" aria-labelledby="room-shelf-title">
+        <div className="fr-shelf-heading">
+          <h2 id="room-shelf-title">小实验架</h2>
+          <p>挑一个，动手看看。</p>
+        </div>
+        <ul aria-label="小实验目录">
+          {experiments.map(({ id, title, action }) => (
+            <li key={id}>
+              <a href={`#${id}`}>
+                <span>{title}</span>
+                <span className="fr-shelf-action" aria-hidden="true">{action} <span>↗</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
       <ScaleExperiment/>
       <GrayExperiment/>
