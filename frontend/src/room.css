@@ -1,242 +1,223 @@
-/* 森林的房间：一间很大的、森林在里面生活的房间。就是看。 */
+/* 森林的房间：纯代码绘制的大房间。就是看森林生活。 */
 
-.living-room {
+.room {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #1c2a20;
-  font-family: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  background: #2e3a2c;
+  font-family: Outfit, "Noto Sans SC", "PingFang SC", sans-serif;
 }
 
-.living-room .anchor {
+.room__anchor {
   position: absolute;
-  top: 0;
-  left: 0;
   width: 1px;
   height: 1px;
   overflow: hidden;
 }
 
-.scene {
-  position: absolute;
-  inset: 0;
-  animation: room-breathe 24s ease-in-out infinite;
-  transform-origin: 50% 55%;
-}
-
-@keyframes room-breathe {
-  0%, 100% { transform: scale(1.015); }
-  50% { transform: scale(1.045); }
-}
-
-.scene picture,
-.scene-img {
+.room__scene {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.scene-img {
-  object-fit: cover;
-  object-position: 50% 50%;
   display: block;
-  transition: filter 2.5s ease;
+  animation: room-breathe 9s ease-in-out infinite;
+  transform-origin: 50% 62%;
 }
 
-.phase-dawn .scene-img { filter: brightness(1.02) saturate(1.02) hue-rotate(-4deg); }
-.phase-day .scene-img { filter: brightness(1.06) saturate(1.03); }
-.phase-dusk .scene-img { filter: brightness(0.92) saturate(1.08) hue-rotate(-8deg); }
-.phase-night .scene-img { filter: brightness(0.62) saturate(0.92) hue-rotate(6deg); }
-
-.tint {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: background 2.5s ease;
-}
-.phase-dawn .tint { background: linear-gradient(180deg, rgba(255, 205, 160, 0.14), rgba(255, 180, 140, 0.05) 55%, rgba(60, 40, 30, 0.10)); }
-.phase-day .tint { background: linear-gradient(180deg, rgba(255, 248, 225, 0.06), transparent 45%, rgba(50, 45, 30, 0.06)); }
-.phase-dusk .tint { background: linear-gradient(180deg, rgba(255, 150, 80, 0.16), rgba(120, 60, 60, 0.10) 60%, rgba(40, 25, 35, 0.22)); }
-.phase-night .tint { background: linear-gradient(180deg, rgba(20, 35, 70, 0.34), rgba(15, 25, 55, 0.22) 55%, rgba(8, 14, 35, 0.42)); }
-
-.fire-glow {
-  position: absolute;
-  right: 6%;
-  bottom: 16%;
-  width: 46vmin;
-  height: 46vmin;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 160, 70, 0.34), rgba(255, 120, 50, 0.12) 45%, transparent 70%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  animation: fire-flicker 2.8s ease-in-out infinite;
-}
-.phase-day .fire-glow { opacity: 0.45; }
-.phase-night .fire-glow { opacity: 1.25; }
-
-@keyframes fire-flicker {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  30% { transform: scale(1.07) translate(-1%, -2%); opacity: 1; }
-  55% { transform: scale(0.96); opacity: 0.72; }
-  78% { transform: scale(1.04) translate(1%, -1%); opacity: 0.95; }
+@keyframes room-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
 }
 
-.lamp-glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 34% at 50% 6%, rgba(255, 205, 130, 0.20), transparent 70%),
-    radial-gradient(ellipse 34% 26% at 18% 30%, rgba(255, 200, 120, 0.12), transparent 70%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  animation: lamp-twinkle 5.5s ease-in-out infinite;
-}
-.phase-day .lamp-glow { opacity: 0.35; }
-
-@keyframes lamp-twinkle {
-  0%, 100% { opacity: 0.82; }
-  50% { opacity: 1; }
-}
-
-.sky { position: absolute; inset: 0; pointer-events: none; }
-.moon {
-  position: absolute;
-  top: 7%;
-  left: 12%;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 38%, #fffbe9, #f3e5bd 60%, #e2cf9e);
-  box-shadow: 0 0 34px 10px rgba(255, 240, 195, 0.35);
-  opacity: 0.9;
-}
-.star {
-  position: absolute;
-  border-radius: 50%;
-  background: #fff7dd;
-  animation: star-twinkle 3.6s ease-in-out infinite;
-}
-@keyframes star-twinkle {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.95; }
-}
-
-.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.flake {
-  position: absolute;
-  top: -3%;
-  border-radius: 50%;
-  background: #ffffff;
-  filter: blur(0.4px);
-  animation: snow-fall linear infinite;
-}
-@keyframes snow-fall {
-  0% { transform: translate3d(0, -4vh, 0); }
-  100% { transform: translate3d(var(--drift, 20px), 108vh, 0); }
-}
-
-.dust { position: absolute; inset: 0; pointer-events: none; }
-.mote {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 232, 190, 0.75);
-  animation: dust-drift ease-in-out infinite alternate;
-}
-.phase-night .mote { opacity: 0.35; }
-@keyframes dust-drift {
-  from { transform: translate3d(0, 0, 0); opacity: 0.15; }
-  50% { opacity: 0.8; }
-  to { transform: translate3d(26px, -38px, 0); opacity: 0.2; }
-}
-
-.sparks { position: absolute; inset: 0; pointer-events: none; }
-.spark {
-  position: absolute;
-  bottom: 24%;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #ffb45e;
-  box-shadow: 0 0 6px 2px rgba(255, 150, 60, 0.55);
-  animation: spark-rise ease-out infinite;
-}
-@keyframes spark-rise {
-  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
-  18% { opacity: 1; }
-  100% { transform: translate3d(var(--drift, 10px), -26vh, 0) scale(0.35); opacity: 0; }
-}
-
-.steam {
-  position: absolute;
-  left: 50%;
-  bottom: 34%;
-  width: 30px;
-  height: 70px;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.steam span {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 7px;
-  height: 34px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, transparent, rgba(255, 252, 245, 0.55), transparent);
-  filter: blur(3px);
-  animation: steam-rise 3.8s ease-in-out infinite;
-}
-.steam span:nth-child(2) { margin-left: -9px; animation-delay: 1.2s; height: 28px; }
-.steam span:nth-child(3) { margin-left: 8px; animation-delay: 2.3s; height: 40px; }
-@keyframes steam-rise {
-  0% { transform: translateY(8px) scaleY(0.7); opacity: 0; }
-  35% { opacity: 0.85; }
-  100% { transform: translateY(-34px) scaleY(1.25); opacity: 0; }
-}
-
-.vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 92% 86% at 50% 46%, transparent 62%, rgba(24, 18, 12, 0.34) 100%);
-}
-
-.caption {
+.room__caption {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: max(14px, env(safe-area-inset-bottom));
   display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.45em;
   flex-wrap: wrap;
-  padding: 2.2rem 1rem calc(0.95rem + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, transparent, rgba(22, 17, 12, 0.52));
-  color: #f4ecd9;
-  font-size: 13.5px;
-  letter-spacing: 0.06em;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0 18px;
+  color: #f6efe0;
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
   text-align: center;
+  text-shadow: 0 1px 10px rgba(20, 26, 18, 0.75), 0 0 26px rgba(20, 26, 18, 0.5);
   pointer-events: none;
 }
 
-.caption-title {
-  font-size: 15px;
-  letter-spacing: 0.28em;
-  color: #fff6e2;
+.room__caption > span:first-child {
+  font-family: Fraunces, "Noto Serif SC", serif;
+  font-weight: 600;
 }
 
-.caption-dot { opacity: 0.65; }
+/* ===== 时段光线 ===== */
+.room--dawn .stop-wall-top { stop-color: #e8d9bd; }
+.room--dawn .stop-wall-bottom { stop-color: #cdb894; }
+.room--dawn .stop-sky-top { stop-color: #a8bfd4; }
+.room--dawn .stop-sky-mid { stop-color: #e8c9a8; }
+.room--dawn .stop-sky-bottom { stop-color: #f6ddba; }
+.room--dawn .phase-wash { fill: #ffdfae; opacity: 0.13; }
+.room--dawn .window-tint { fill: #ffe2b8; opacity: 0.12; }
 
-@media (max-width: 480px) {
-  .caption { font-size: 12.5px; padding-left: 0.7rem; padding-right: 0.7rem; }
-  .caption-title { font-size: 13.5px; }
-  .steam { bottom: 30%; }
+.room--day .stop-wall-top { stop-color: #efe3c8; }
+.room--day .stop-wall-bottom { stop-color: #d9c49c; }
+.room--day .stop-sky-top { stop-color: #8fb8d8; }
+.room--day .stop-sky-mid { stop-color: #c3dcee; }
+.room--day .stop-sky-bottom { stop-color: #eef3ec; }
+.room--day .phase-wash { fill: #fff6dd; opacity: 0.05; }
+.room--day .window-tint { fill: #ffffff; opacity: 0.05; }
+
+.room--dusk .stop-wall-top { stop-color: #d9bd96; }
+.room--dusk .stop-wall-bottom { stop-color: #b08d63; }
+.room--dusk .stop-sky-top { stop-color: #5f6f96; }
+.room--dusk .stop-sky-mid { stop-color: #c98a6b; }
+.room--dusk .stop-sky-bottom { stop-color: #f0b98a; }
+.room--dusk .phase-wash { fill: #ff9d5c; opacity: 0.16; }
+.room--dusk .window-tint { fill: #ff9d5c; opacity: 0.14; }
+
+.room--night .stop-wall-top { stop-color: #8d7a5e; }
+.room--night .stop-wall-bottom { stop-color: #66543e; }
+.room--night .stop-sky-top { stop-color: #1d2c47; }
+.room--night .stop-sky-mid { stop-color: #31496b; }
+.room--night .stop-sky-bottom { stop-color: #5a7291; }
+.room--night .phase-wash { fill: #16233a; opacity: 0.34; }
+.room--night .window-tint { fill: #16233a; opacity: 0.1; }
+
+.hill-far { fill: #9db4a4; }
+.hill-near { fill: #7d9a84; }
+.pine { fill: #4e7052; }
+.room--dusk .hill-far, .room--night .hill-far { fill: #5d7484; }
+.room--dusk .hill-near, .room--night .hill-near { fill: #47645a; }
+.room--dusk .pine, .room--night .pine { fill: #33503e; }
+
+.moon-shadow { fill: #31496b; }
+.room--dawn .moon-shadow { fill: #c9b394; }
+.room--dusk .moon-shadow { fill: #8a7a8c; }
+
+.moon-stars { opacity: 0; transition: opacity 1.2s ease; }
+.room--night .moon-stars { opacity: 1; }
+.room--dusk .moon-stars { opacity: 0.45; }
+
+.sun, .sun-halo { transition: opacity 1.2s ease; }
+.room--night .sun, .room--night .sun-halo { opacity: 0; }
+.room--dusk .sun { fill: #ffb066; }
+
+.star { animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ===== 动画 ===== */
+.snowflake {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes snowfall {
+  0% { transform: translate(0, -30px); }
+  100% { transform: translate(var(--drift, 0px), 380px); }
+}
+
+.flames { transform-origin: 1092px 774px; }
+.flame { transform-origin: 1092px 774px; }
+.flame--outer { animation: flicker 1.15s ease-in-out infinite; }
+.flame--mid { animation: flicker 0.9s ease-in-out infinite reverse; }
+.flame--inner { animation: flicker 0.7s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(0.96, 1.07) skewX(-2.2deg); }
+  62% { transform: scale(1.04, 0.94) skewX(2.4deg); }
+}
+
+.fire-glow { animation: glow-pulse 2.6s ease-in-out infinite; transform-origin: 1092px 716px; }
+.room-firewash { animation: glow-pulse 3.4s ease-in-out infinite; transform-origin: 1092px 700px; }
+.room--day .room-firewash { opacity: 0.45; }
+.room--night .room-firewash { opacity: 1; }
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.spark {
+  animation-name: spark-rise;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+@keyframes spark-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translate(var(--drift, 0px), -170px); opacity: 0; }
+}
+
+.candle-flame { animation: flicker 0.8s ease-in-out infinite; transform-origin: 0 -38px; }
+
+.bulb { animation: bulb-twinkle 3.4s ease-in-out infinite; }
+.bulb-halo { animation: bulb-twinkle 3.4s ease-in-out infinite; }
+.room--day .bulb-halo { opacity: 0.35; }
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.lamp-halo { animation: glow-pulse 4.2s ease-in-out infinite; }
+.room--day .lamp-halo { opacity: 0.4; }
+
+.steam {
+  animation: steam-rise 3s ease-in-out infinite;
+  stroke-dasharray: 60;
+}
+@keyframes steam-rise {
+  0% { opacity: 0.25; transform: translateY(3px); }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.25; transform: translateY(-4px); }
+}
+
+.dust {
+  opacity: 0.4;
+  animation-name: dust-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes dust-float {
+  0% { transform: translate(0, 0); opacity: 0.15; }
+  50% { opacity: 0.55; }
+  100% { transform: translate(26px, -34px); opacity: 0.2; }
+}
+
+.forest { animation: forest-sway 5.2s ease-in-out infinite; }
+@keyframes forest-sway {
+  0%, 100% { transform: translate(764px, 858px) rotate(-0.7deg); }
+  50% { transform: translate(764px, 852px) rotate(0.7deg); }
+}
+
+.cat { animation: cat-breathe 3.8s ease-in-out infinite; }
+@keyframes cat-breathe {
+  0%, 100% { transform: translate(952px, 856px) scale(1, 1); }
+  50% { transform: translate(952px, 854px) scale(1.012, 1.035); }
+}
+
+.zzz {
+  font-family: Fraunces, serif;
+  font-size: 30px;
+  fill: #f6efe0;
+  opacity: 0;
+  animation: zzz-float 4.4s ease-in-out infinite;
+}
+.zzz--2 { font-size: 22px; animation-delay: 1.4s; }
+@keyframes zzz-float {
+  0% { opacity: 0; transform: translateY(8px); }
+  35% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene, .fire-glow, .lamp-glow, .flake, .mote, .spark, .steam span, .star {
-    animation: none !important;
+  .room__scene, .snowflake, .flame, .spark, .bulb, .bulb-halo, .dust,
+  .forest, .cat, .steam, .star, .fire-glow, .room-firewash, .lamp-halo, .zzz {
+    animation: none;
   }
 }
