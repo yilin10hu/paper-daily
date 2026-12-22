@@ -74,7 +74,7 @@ export function Room() {
   const sparks = useMemo(
     () =>
       Array.from({ length: 14 }, (_, i) => ({
-        left: 44 + seeded(i, 31) * 14,
+        left: seeded(i, 31) * 12,
         duration: 2.6 + seeded(i, 32) * 2.4,
         delay: -seeded(i, 33) * 5,
         drift: (seeded(i, 34) - 0.5) * 36,
@@ -168,7 +168,7 @@ export function Room() {
               className="spark"
               style={
                 {
-                  left: `${s.left}%`,
+                  marginLeft: `${s.left}%`,
                   animationDuration: `${s.duration}s`,
                   animationDelay: `${s.delay}s`,
                   '--drift': `${s.drift}px`,
@@ -176,6 +176,14 @@ export function Room() {
               }
             />
           ))}
+        </div>
+
+        <div className="twinkles" aria-hidden="true">
+          <span className="twinkle twinkle-a" />
+          <span className="twinkle twinkle-b" />
+          <span className="twinkle twinkle-c" />
+          <span className="twinkle twinkle-d" />
+          <span className="twinkle twinkle-e" />
         </div>
 
         <div className="steam" aria-hidden="true">
